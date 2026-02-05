@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Kruthik ❤️ Nana</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1b0033, #000);
+      text-align: center;
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      color: #ffe6f0;
+      position: relative;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-top: 50px;
+      font-size: 40px;
+      color: #ffb3d9;
+      text-shadow: 0 0 20px hotpink;
+      z-index: 10;
+      position: relative;
+    }
+
+    .moon {
+      position: fixed;
+      top: 30px;
+      right: 30px;
+      font-size: 60px;
+      z-index: 10;
+    }
+
+    .box {
+      background: rgba(255, 255, 255, 0.08);
+      margin: 20px;
+      padding: 25px;
+      border-radius: 22px;
+      box-shadow: 0 0 25px rgba(255, 105, 180, 0.4);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+      position: relative;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .proposal {
+      font-size: 22px;
+      color: #ff99cc;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff4d88, #ff1a75);
+      color: white;
+      border: none;
+      padding: 14px 30px;
+      font-size: 20px;
+      border-radius: 35px;
+      cursor: pointer;
+      box-shadow: 0 0 20px hotpink;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 22px;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh); opacity: 1; }
+      100% { transform: translateY(110vh); opacity: 0; }
+    }
+
+    #loveMessage {
+      display: none;
+      margin-top: 30px;
+      font-size: 22px;
+      color: #ffb3d9;
+      text-shadow: 0 0 10px pink;
+    }
+
+    iframe {
+      display: none;
+    }
+
+    .star {
+      position: fixed;
+      background: white;
+      width: 2px;
+      height: 2px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.3; }
+      50% { opacity: 1; }
+      100% { opacity: 0.3; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="moon">🌙</div>
+
+<h1>Kruthik ❤️ Nana</h1>
+
+<div class="box" id="mainBox">
+  <p>
+    Hey my love 🥰<br><br>
+
+    Ee nishabdamaina ratri lo,<br>
+    naa hrudayam okkate peru cheptundi… <b>Kruthik</b> 💗<br><br>
+
+    Naa jeevitham lo nuvvu ochina roju nundi,<br>
+    naa cheekati lokam lo velugu veligindi ✨<br><br>
+
+    Nuvu naa boyfriend kaadu…<br>
+    naa <b>kalalu</b>, naa <b>namakam</b>, naa <b>premalo praanam</b> 🖤<br><br>
+
+    Nuvu nannu “nana” ani pilisthe,<br>
+    naa hrudayam aa maata lone karigipothundi 🥹💞<br><br>
+
+    <b>I love you so so much Kruthik ❤️</b><br>
+    Ee prema eppatiki thaggadu… aagadhu… aipodu 💖
+  </p>
+
+  <div class="proposal">
+    Ee ratri sakshiga…<br>
+    naa jeevitham motham naa Valentine ga untava? 💍💕
+  </div>
+
+  <button onclick="yesClicked()">YES ❤️</button>
+</div>
+
+<div id="loveMessage">
+  🥹💖<br>
+  Ee YES naa jeevitham lo andamaina kshanam…<br>
+  Nuvvu naa kalalu nijam chesav 💞<br><br>
+  Forever yours,<br>
+  <b>Nana ❤️</b>
+</div>
+
+<!-- Background Music: Preminche Premava -->
+<iframe id="song"
+  src="https://www.youtube.com/embed/D_Fj8hGYzXc?autoplay=1&loop=1&playlist=D_Fj8hGYzXc"
+  allow="autoplay">
+</iframe>
+
+<script>
+  // Falling hearts
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 250);
+
+  // Stars
+  for(let i=0; i<100; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.width = Math.random() * 2 + 1 + "px";
+    star.style.height = star.style.width;
+    star.style.animationDuration = (1 + Math.random() * 2) + "s";
+    document.body.appendChild(star);
+  }
+
+  function yesClicked() {
+    document.getElementById("mainBox").style.display = "none";
+    document.getElementById("loveMessage").style.display = "block";
+    document.getElementById("song").style.display = "block";
+  }
+</script>
+
+</body>
+</html>
